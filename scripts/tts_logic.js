@@ -104,6 +104,9 @@ export async function dispatchTtsGeneration(
     }
   } catch (error) {
     console.error(`[Siren Voice][Router] ❌ ${provider} 分发失败:`, error);
+    if (window.toastr) {
+      window.toastr.error(error?.message || `语音生成失败 (${provider})`);
+    }
   }
 }
 

@@ -767,15 +767,19 @@ export function initEvents() {
 
         if (speakTarget) {
           let action = null;
-          // 安全寻路：只认我们自己的 data 属性
+          // 安全寻路：只认我们自己的 data 属性；若点在气泡文本上，默认当作 play
           for (const node of path) {
             if (node instanceof Element) {
               action = node.getAttribute("data-siren-action");
               if (action) break;
+              if (node === speakTarget) break;
             }
           }
+          if (!action) {
+            action = "play";
+          }
 
-          // 如果点中了特定按钮，才执行播放/重生成
+          // 点击气泡任意位置（播放图标或台词正文）均可触发单句播放/按需生成
           if (action) {
             e.preventDefault();
             e.stopPropagation();
